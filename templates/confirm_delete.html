@@ -1,0 +1,6 @@
+<h1>Are you sure you want to delete this game? - {{game_id.title}}</h1>
+<form method="POST">
+    {% csrf_token %}
+    <button type = "submit">Delete</button>
+</form>
+<button><a href="{% url 'games_list' %}">Нет</a></button>

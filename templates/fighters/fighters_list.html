@@ -1,0 +1,43 @@
+<h1>Mortal Kombat Fighters</h1>
+
+<form action="{% url 'search' %}" method="get" enctype="multipart/form-data">
+    <input type="text" type="search" name="s" placeholder="Search fighters...">
+    <button type="submit">Search</button>
+</form>
+
+<ul>
+    {% for fighter in fighters %}
+        <li>
+            <h2>{{ fighter.title }}</h2>
+            <img src="{{ fighter.photo.url }}" alt="{{ fighter.title }}" width="300" height="200">
+            <p><strong>Time of Creation:</strong> {{ fighter.created_at }}</p>
+            <br>
+            <a href="{% url 'fighter_id' id=fighter.id %}">See more</a>
+            <br><br>
+        </li>
+    {% endfor %}
+</ul>
+<div class="pagination">
+        <span class="step-links">
+            {% if fighters.has_previous %}
+                <a href="?page=1">&laquo; Первая</a>
+                <a href="?page={{ fighters.previous_page_number }}">Предыдущая</a>
+            {% endif %}
+
+            <span class="current">
+                Страница {{ fighters.number }} из {{ fighters.paginator.num_pages }}.
+            </span>
+
+            {% if fighters.has_next %}
+                <a href="?page={{ fighters.next_page_number }}">Следующая</a>
+                <a href="?page={{ fighters.paginator.num_pages }}">Последняя &raquo;</a>
+            {% endif %}
+        </span>
+    </div>
+
+<h2> Facts about mk</h2>
+<ul>
+    {% for fact in facts %}
+        <li>{{ fact.facts }} - {{ fact.created_at }}</li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,6 @@
+<h1>Добавить игру в коллекцию</h1>
+<form action="{% url 'create_game' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Добавить игру</button>
+</form>

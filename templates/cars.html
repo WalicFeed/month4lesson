@@ -1,0 +1,29 @@
+<h1> Machines </h1>
+{% for car in cars %}
+    <h2> {{ car.title_car }} </h2>
+    <p> {{ car.owner }} </p>
+    <p> {{ car.created_at }} </p>
+
+        <h3> Categories </h3>
+        <p> 
+            {% for category in car.categories.all %}
+                {{ category.name }} {% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    <p> No categories available. </p>
+            {% endfor %}
+        </p>
+    {% if car.number %}
+        <h4> Number: {{ car.number.number }} </h4>
+    {% else %}
+        <h4> No number available. </h4>
+    {% endif %}
+
+    <h4> Reviews: </h4>
+    {% for review in car.reviews.all %}
+        <li>
+            <p>Mark: {{ review.mark }}</p>
+            <p>Text: {{ review.text_review }} </p>
+            <p>Created at: {{ review.created_at }} </p>
+        </li>
+    {% endfor %}
+{% endfor %}

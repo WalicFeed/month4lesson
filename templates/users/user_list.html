@@ -1,0 +1,17 @@
+<h1>User List</h1>
+<ul>
+    {% for user in users %}
+        <li>
+            <img src="{{ user.photo.url }}" alt="User Photo" width="200", height="150">
+            <h2>Name: {{ user.username }}</h2>
+            <p>Email: {{ user.email }}</p>
+            <p>Phone: {{ user.phone_number }}</p>
+            <p>Gender: {{ user.gender }}</p>
+        </li>
+    {% endfor %}
+</ul>
+
+<form action="{% url 'logout' %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>

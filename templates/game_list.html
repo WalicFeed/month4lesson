@@ -1,0 +1,18 @@
+<h1>Моя коллекция игр на 2026</h1>
+<a href="{% url 'create_game' %}">Добавить игру в коллекцию</a>
+<ul>
+    {% for i in game %}
+    <li>
+        <h2>Имя: {{ i.title }}</h2>
+        <img src="{{ i.photo.url }}" alt="{{ i.title }}" width="300" height="200">
+        <p>Описание игры: {{ i.description }}</p>
+        <a href="{{ i.url }}">Перейти по ссылке для скачивания</a>
+        <br>
+        <form action="{% url 'delete_game' i.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Удалить</button>
+        </form>
+        <a href="{% url 'update_game' i.id %}">Редактировать</a>
+    </li>
+    {% endfor %}
+</ul>

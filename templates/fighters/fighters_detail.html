@@ -1,0 +1,14 @@
+<h1>Name: {{ fighter_id.title }}</h1>
+<img src="{{ fighter_id.photo.url }}" alt="{{ fighter_id.title }}" width="300" height="200">
+<p>Kingdom: {{ fighter_id.kingdom }}</p>
+<p>Description: {{ fighter_id.description }}</p>
+<p>Weapons: {{ fighter_id.weapon }}</p>
+{% if fighter_id.fatality %}
+    <p>Fatality: {{ fighter_id.fatality }}</p>
+{% else %}
+    <p>Fatality: No fatality</p>
+{% endif %}
+<p>Views: {{ fighter_id.views }}</p>
+<p>Time of Creation: {{ fighter_id.created_at }}</p>
+
+<a href ="{% url 'fighters_list' %}">Back to Fighters List</a>

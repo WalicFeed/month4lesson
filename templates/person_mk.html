@@ -1,0 +1,9 @@
+<p>Character: {{ title }}</p>
+<p>Name: {{ name }}</p>
+<p>Time: {{ time }}</p>
+<p>Capabilities:</p>
+<ul>
+{% for capability in capabilities %}
+    <li>{{ capability }}</li>
+{% endfor %}
+</ul>
